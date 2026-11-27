@@ -1,4 +1,9 @@
+######################################################################
+# perl unique count and count of how often the hash key occurs part4 #
+######################################################################
 
+# using this so that it is for all columns and not just columns 0, 2
+# for my $col (0 .. $#{$table[0]}) {
 
 #!/usr/bin/perl
 use strict;
@@ -61,4 +66,4 @@ g,f,e,d,c,b,a
 
 
 # $#{$table[0]}: Dynamically finds the last column index (6) from row 0 so all 7 columns (0 through 6) are processed without hardcoding column numbers.
-' next unless length $line; & if (@table): Safely guards against blank lines or an empty __DATA__ block so $table[0] is guaranteed to exist before inspecting its length.
+# next unless length $line; & if (@table): Safely guards against blank lines or an empty __DATA__ block so $table[0] is guaranteed to exist before inspecting its length.
