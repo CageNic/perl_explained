@@ -1,46 +1,52 @@
 
+####################################################
+# perl unique counter and hash key occurence part2 #
+#####################################################
 
+##############################################################################
+# creating a subroutine that can feed the counter subroutines for occurences #
+###############################################################################
+
+# note that __Data__ is read with chomp(my @lines = <DATA>);
 
 #!/usr/bin/perl
 use strict;
 use warnings;
 
 sub get_column {
-    my ($col_index, @lines) = @_;
+    my ($col_index, $lines_ref) = @_;
     my @col_items;
-    foreach my $line (@lines) {
+    foreach my $line (@$lines_ref) {    # Dereference with @$lines_ref
         my @array = split /,/, $line;
         push @col_items, $array[$col_index];
     }
-    return @col_items;
+    return \@col_items;                 # Return a reference to the new array
 }
 
 sub unique_counter {
-    my @array = @_;
+    my ($array_ref) = @_;
     my %counts;
-    $counts{$_}++ foreach @array;
+    $counts{$_}++ foreach @$array_ref;
     my $unique = scalar(keys %counts);
     return $unique ? $unique : "nothing found";
 }
 
 sub counter_per_item {
-    my @array = @_;
+    my ($array_ref) = @_;
     my %counts;
-    $counts{$_}++ foreach @array;
+    $counts{$_}++ foreach @$array_ref;
     return %counts;
 }
 
-# Read all lines from __DATA__ once
 chomp(my @lines = <DATA>);
 
-# Now reuse get_column for any column index (0, 2, etc.)
 for my $col (0, 2) {
-    my @items = get_column($col, @lines);
+    my $items_ref = get_column($col, \@lines);
 
     print "=== Column $col ===\n";
-    print "Unique items: ", unique_counter(@items), "\n";
+    print "Unique items: ", unique_counter($items_ref), "\n";
 
-    my %freq = counter_per_item(@items);
+    my %freq = counter_per_item($items_ref);
     foreach my $key (sort keys %freq) {
         print "$key - frequency of occurrence: $freq{$key}\n";
     }
@@ -52,13 +58,12 @@ a,b,c,d,e,f,g
 a,b,c,d,e,f,g
 g,f,e,d,c,b,a
 g,f,e,d,c,b,a
-Use code with caution.
 
-How get_column works
 
-1. my ($col_index, @lines) = @_; grabs the first argument as the column number (0 or 2) and puts the rest of the arguments into @lines.
-2. push @col_items, $array[$col_index]; dynamically picks the column you requested instead of hardcoding 2.
-3. chomp(my @lines = <DATA>); reads all lines into memory up front so get_column can inspect column 0, column 2, or all columns (0 .. 6) without <DATA> running out of lines after the first pass.
-Would you like to:
-• Run this automatically across all columns without hardcoding (0, 2)?
-• Use array references (\@lines) instead of copying @lines on each subroutine call for better efficiency on larger files?
+# the reference operators
+
+# \@lines (Create a reference): The backslash creates a scalar pointer to @lines so it fits neatly into a single scalar argument ($lines_ref).
+# @$lines_ref (Dereference back to an array): Putting @ in front of $lines_ref tells Perl "treat this pointer as the full array again" so foreach can loop over it.
+# $lines_ref-> (Access a single element): Instead of $lines, you use the arrow operator (->) to grab one item from an array reference.
+
+
