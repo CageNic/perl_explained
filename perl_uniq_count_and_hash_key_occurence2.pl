@@ -1,7 +1,7 @@
 
-####################################################
-# perl unique counter and hash key occurence part2 #
-#####################################################
+######################################################################
+# perl unique count and count of how often the hash key occurs part2 #
+######################################################################
 
 ##############################################################################
 # creating a subroutine that can feed the counter subroutines for occurences #
