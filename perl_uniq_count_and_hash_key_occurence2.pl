@@ -8,6 +8,10 @@
 ###############################################################################
 
 # note that __Data__ is read with chomp(my @lines = <DATA>);
+# note that this uses the for on 0, 2 to specify these columns
+
+# for my $col (0, 2) {
+ #   my $items_ref = get_column($col, \@lines);
 
 #!/usr/bin/perl
 use strict;
