@@ -1,64 +1,61 @@
 
-In Perl's LWP::UserAgent, the term content-reference feature can refer to several related ways of handling HTTP request and response content using references, particularly callbacks and file handles. The most useful examples involve:
+In Perl's LWP::UserAgent, the term content-reference feature can refer to several related ways of handling HTTP request and response content using references, particularly callbacks and file handles
+The most useful examples involve:  
 
-:content_cb — pass a code reference to process response data in chunks.
+```:content_cb``` pass a code reference to process response data in chunks  
+```:content_file``` save response content directly to a file  
+HTTP::Request content as a code reference — generate request-body content incrementally  
+request() and simple_request() — supply a callback reference for streaming response data  
 
-:content_file — save response content directly to a file.
+#### 1. Capture response content using a callback reference  
 
-HTTP::Request content as a code reference — generate request-body content incrementally.
+Pass a reference to a subroutine through :content_cb. LWP calls the subroutine as response chunks arrive  
 
-request() and simple_request() — supply a callback reference for streaming response data.
+```
+use strict;  
+use warnings;  
+use LWP::UserAgent;  
 
-The official LWP::UserAgent documentation  describes these request and response handling options. 
+my $ua = LWP::UserAgent->new(timeout => 15);  
 
+my $content = '';  
 
-MetaCPAN
-+1
-1. Capture response content using a callback reference
-Pass a reference to a subroutine through :content_cb. LWP calls the subroutine as response chunks arrive.
+my $response = $ua->get(  
+    'https://example.com/',  
+    ':content_cb' => sub {  
+        my ($chunk, $res) = @_;  
+        $content .= $chunk;  
+    },  
+    ':read_size_hint' => 8192,  
+);  
 
-
-perl
-use strict;
-use warnings;
-use LWP::UserAgent;
-
-my $ua = LWP::UserAgent->new(timeout => 15);
-
-my $content = '';
-
-my $response = $ua->get(
-    'https://example.com/',
-    ':content_cb' => sub {
-        my ($chunk, $res) = @_;
-        $content .= $chunk;
-    },
-    ':read_size_hint' => 8192,
-);
-
-if ($response->is_success) {
-    print "Received ", length($content), " bytes\n";
-    print $content;
-} else {
-    die "Request failed: ", $response->status_line, "\n";
+if ($response->is_success) {  
+    print "Received ", length($content), " bytes\n";  
+    print $content;  
+} else {  
+    die "Request failed: ", $response->status_line, "\n";  
 }
-How it works:
+```
+How it works:  
 
-sub { ... } creates an anonymous subroutine.
+```sub { ... }``` creates an anonymous subroutine  
 
-sub { ... } passed as an argument is a code reference.
+```sub { ... }``` passed as an argument is a code reference    
+```
 
-$chunk contains the current piece of the response body.
+```$chunk``` contains the current piece of the response body  
 
-:read_size_hint suggests a chunk size; it is not a guarantee of exact chunk lengths.
+```:read_size_hint``` suggests a chunk size; it is not a guarantee of exact chunk lengths  
 
-This is useful when you want to inspect, transform, or count incoming content as it arrives. Note that accumulating chunks in $content still stores the entire response in memory.
+This is useful when you want to inspect, transform, or count incoming content as it arrives  
+Note that accumulating chunks in $content still stores the entire response in memory  
 
-2. Save response content directly to a file
-Use :content_file when you want to download a file without accumulating its body in a Perl scalar.
+#### 2. Save response content directly to a file  
+
+Use :content_file when you want to download a file without accumulating its body in a Perl scalar
 
 
-perl
+
 use strict;
 use warnings;
 use LWP::UserAgent;
