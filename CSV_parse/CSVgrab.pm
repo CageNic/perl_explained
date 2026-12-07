@@ -22,7 +22,7 @@ sub capture_csv {
     my $hash = {
 		'ID'    => $arr->[0],
 		'greet' => $arr->[1],
-                'extra' => $arr->[2]
+		'extra' => $arr->[2]
                };
     push ( @array , $hash );
 }
