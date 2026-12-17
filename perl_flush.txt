@@ -1,0 +1,28 @@
+########################
+# perl flush to buffer #
+########################
+
+one-off flush — you write, then push the buffer out once
+nothing changes for future writes
+
+you need the print statement in this example as $fh->flush needs to emtpy the buffer
+
+$fh->flush empties whatever is currently in the buffer. If you haven't printed anything yet, the buffer is empty and flush does nothing
+So the print has to come first — the flush has something to push
+
+print $fh "line\n";   # sits in Perl's buffer
+$fh->flush;           # buffer emptied to the OS, just this once
+print $fh "more\n";   # buffered again, stays there until next flush/close
+
+Autoflush — you set a flag on the handle, and every write flushes itself. No flush calls after that
+The flag is sticky — set it once, it applies to the handle for its whole life. $| = 1 is the same flag, just applied to whichever handle is currently selected
+autoflush - the flag is set on the handle, so the flush happens as part of each print
+You never call flush yourself; the print does it. That's why the autoflush(1) line goes before the prints and there's no flush line after them
+
+$fh->autoflush(1);    # flag on, before any print
+print $fh "line\n";   # flushed immediately
+print $fh "more\n";   # flushed immediately too
+
+
+both only get data out of Perl's buffer. Neither forces the kernel to write to disk — that's $fh->sync (fsync), and it's a separate step either way
+flush on an empty buffer isn't an error, it's just a no-op — so ordering only matters for whether your data actually gets out, not for correctness of the call
