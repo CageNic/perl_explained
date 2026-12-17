@@ -1,0 +1,124 @@
+
+################################
+# perl data munging exercise4  #
+################################
+
+# pushing hash reference onto specific hash of array key
+
+# similar to perl data munging exercise 2 and 3
+
+#!/usr/bin/perl
+use strict ;
+use warnings ;
+use feature "say" ;
+use Data::Dumper ;
+
+my @data = (
+   {
+       id   => q{1},
+       name => q{Tom},
+       sex  => q{Male},
+   }, 
+   {
+       id   => q{2},
+       name => q{Harry},
+       sex  => q{Male},
+   }, 
+   {
+       id   => q{3},
+       name => q{Pam},
+       sex  => q{Female},
+   }, 
+   {
+       id   => q{4},
+       name => q{Dick},
+       sex  => q{Male},
+   }
+   ) ;
+
+# create a hash of (empty) arrays reference
+
+my $hash_ref_gender = {
+                       Male => [],
+                       Female => [] 
+                      } ;
+
+# in a foreach loop...push the array of hash keys
+# name and id onto the hash reference of array 'sex' key
+# and therefore creating a hash of array of hashes...
+# with the 'sex' key dictating what is pushed onto it
+
+############################################################
+# getting it nearly correct - not adding the hash key name #
+############################################################
+
+foreach my $element (@data) {
+push @{ $hash_ref_gender->{ $element->{'sex'} } } , {
+                                                     $element->{'name'} ,
+                                                     $element->{'id'}
+                                                    } ;
+                             } 
+ 
+#################################################
+# getting it correct - adding the hash key name #
+#################################################
+
+foreach my $thing (@data) {
+push @{ $hash_ref_gender->{ $thing->{'sex'} } } , { 
+                                                     'name' => $thing->{'name'} , 
+                                                     'id'   => $thing->{'id'} 
+                                                    } ; 
+                               }
+
+print Dumper (\@data) , "\n\n" ;
+print Dumper ($hash_ref_gender) ;
+exit ;
+############
+# produces #
+############
+
+# getting it almost right - not including the hash key name #
+
+# $VAR1 = {
+#          'Male' => [
+#                      {
+#                        'Tom' => '1'
+#                      },
+#                      {
+#                        'Harry' => '2'
+#                      },
+#                      {
+#                        'Dick' => '4'
+#                      }
+#                    ],
+#          'Female' => [
+#                        {
+#                          'Pam' => '3'
+#                        }
+#                      ]
+#        };
+
+# getting it right - declaring the hash key name #
+
+# $VAR1 = {
+#          'Male' => [
+#                      {
+#                        'id' => '1',
+#                        'name' => 'Tom'
+#                      },
+#                      {
+#                        'id' => '2',
+#                        'name' => 'Harry'
+#                      },
+#                      {
+#                        'name' => 'Dick',
+#                        'id' => '4'
+#                      }
+#                    ],
+#          'Female' => [
+#                        {
+#                          'name' => 'Pam',
+#                          'id' => '3'
+#                        }
+#                      ]
+#        };
