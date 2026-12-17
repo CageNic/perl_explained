@@ -1,7 +1,0 @@
-field1,field2,field3,field4
-A,,C,D
-A,B,C,D
-,B,C,D
-A,B,C,,
-A,B,C,D,
-A,,,D
