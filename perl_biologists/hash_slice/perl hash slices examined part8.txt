@@ -1,0 +1,64 @@
+
+###################################
+# perl hash slices examined part8 #
+###################################
+
+######################################
+# hash slices with perl version 5.20 #
+######################################
+
+#######################################################
+# hash slices 5.20 produces keys and values in output #
+#######################################################
+
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#
+# there is a variation of syntax between versions #
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#
+
+#!/usr/bin/perl
+use strict ;
+use warnings ;
+
+my %hash ;
+
+$hash{'key1'} = 1 ;
+$hash{'key2'} = 2 ;
+$hash{'key3'} = 3 ;
+$hash{'key4'} = 4 ;
+$hash{'key5'} = 5 ;
+$hash{'key6'} = 6 ;
+$hash{'key7'} = 7 ;
+
+############################################################
+# hash slices with versions other than 5.20 - prints value #
+############################################################
+
+my @group = ('key1', 'key2', 'key3') ;
+
+print join ( (" ") , @hash{@group} ) , "\n" ;
+
+==========
+produces
+=========
+1 2 3 
+
+################################################
+# hash slices with 5.20 - prints key and value #
+################################################
+
+my @pull = %hash{'key1' , 'key2', 'key3'} ;
+
+print join ( (" ") , @pull ) ;
+
+# or...
+
+my %pull = %hash{'key1' , 'key2', 'key3'} ;
+
+print join ( (" ") , %pull ) ;
+
+exit ;
+
+=========
+produces
+=========
+key1 1 key2 2 key3 3

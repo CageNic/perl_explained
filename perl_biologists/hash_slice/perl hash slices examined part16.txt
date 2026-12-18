@@ -1,0 +1,76 @@
+
+#####################################
+# perl hash slices examined part16   #
+#####################################
+
+# deleting hash entries en mass
+
+# storing unwanted hash key values in a hash, hash_slice or array
+# deleting certain key/values of the hash (that are represented in the hash slice)
+
+#!/usr/bin/perl
+use strict ;
+use warnings ;
+
+my %hash = (
+            'key1' => 1 ,
+            'key2' => 2 ,
+            'key3' => 3 ,
+            'key4' => 4
+           ) ;
+
+# assign the deleted hash values to @delete
+my @delete = @hash{ qw(key1 key2) } ;
+
+# print the contents of @delete
+# but this only prints the values
+print join (" " , @delete) , "\n" ;
+
+# delete the hash keys/values from %hash
+delete @hash{ qw(key1 key2) } ;
+
+# print the hash with deleted contents not included
+print join (" " , %hash) , "\n" ;
+
+#######################################
+# or using map instead of hash slices #
+#######################################
+
+# wanted is not a hash slice
+# its an array that contains certain keys of %hash
+
+my %films = (
+             'horror'  => 'Dracula' ,
+             'romance' => 'Romeo and Juliet' ,
+             'drama'   => 'Gone With The Wind' ,
+             'comedy'  => 'Trading Places'
+            ) ;
+
+my @wanted = qw(horror comedy) ;
+my %film_choice = map { $_ => $films{$_} } @wanted;
+
+# print the wanted selection
+
+foreach my $key (keys %film_choice)
+{
+ print "$key $film_choice{$key}" , "\n" ;
+}
+
+# delete the wanted selection in a foreach loop
+# use the keys of film_choice hash (mapped from @wanted) and the values of %films
+# i.e. keys frokm one hash and values from another...as long as keys belong in both hashes
+
+#foreach my $key (keys %film_choice)
+#{
+# delete $films{$key} ;
+#}
+
+# or...as per original example in %hash and @delete
+# use a hash slice - which doesn't involve requiring to use map or create %film_choice
+
+delete @films{ qw(horror comedy) } ;
+
+# examine what remains in hash %films
+
+print join ("=>" , %films) ;
+exit ;

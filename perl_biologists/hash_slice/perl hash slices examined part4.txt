@@ -1,0 +1,58 @@
+
+###################################
+# perl hash slices examined part4 #
+###################################
+
+#####################################
+# merging 2 hashes with hash slices #
+#####################################
+
+###########################################################
+# the 2 hashes get merged into one of the existing hashes #
+###########################################################
+# a new hash is not created to contain both the hashes    #
+###########################################################
+
+# in this example - %hash_1 gathers the merged data from %hash_2
+
+# but could easily be other way round if reverse the syntax of...@hash_1{keys %hash_2} = values %hash_2 ;
+
+#!/usr/bin/perl
+
+use strict ;
+use warnings ;
+
+my %hash_1 = (
+             "key1" => "value1" ,
+             "key2" => "value2" ,
+             "key3" => "value3"
+             ) ,
+
+my %hash_2 = (
+              "key4" => "value4" ,
+              "key5" => "value5" ,
+              "key6" => "value6"
+             ) ;
+
+@hash_1{keys %hash_2} = values %hash_2 ;
+
+print values %hash_1 , "\n" ;
+
+#### or with a foreach loop ####
+
+foreach my $element (sort keys %hash_1)
+{
+ print "$element\t$hash_1{$element}\n" ;
+}
+
+exit ;
+========
+produces
+========
+value5value2value4value6value1value3
+key1    value1
+key2    value2
+key3    value3
+key4    value4
+key5    value5
+key6    value6

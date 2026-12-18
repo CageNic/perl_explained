@@ -1,0 +1,71 @@
+
+
+####################################
+# perl hash slices examined part11 #
+####################################
+
+###########################
+# hash slices cheat sheet #
+###########################
+
+##################
+# slicing a hash #
+##################
+
+##############################
+# versions earlier than 5.20 #
+##############################
+
+# 2 methods - variation on syntax
+
+#!/usr/bin/perl
+use strict ;
+use warnings ;
+
+my %hash =
+           (
+            "band1" => "The Smiths" ,
+            "band2" => "The Rolling Stones" ,
+            "band3" => "The Beatles" ,                     
+            "band4" => "The Afghan Whigs" ,
+            "band5" => "The Smashing Pumpkins" ,
+            "band6" => "Rage Against The Machine"
+           ) ;
+           
+############################################################
+# either - direct assignment of keys to hash slice         #
+#                                                          #
+# and declare the print statement as...@hash{@list}        #
+############################################################
+		   
+my @list = ('band1', 'band2' , 'band3') ;  # choose the key or keys
+
+
+print join (  ("\n") , @hash{@list}  ) ;   # print the hash slice
+
+#####################################################
+# or - assignment of keys to hash slice             #
+#                                                   #
+# which in turn is assigned to an hash_array itself #
+#                                                   #
+# @slice = @hash{"band1" , "band2" , "band3"}       #
+#                                                   #
+# and print the assigned hash_array (@slice)        #
+#####################################################
+
+my @slice = @hash{"band1","band2","band3"};
+
+print join ( ("\n") , @slice );
+
+print "\n" ;
+
+# both produce
+
+==================
+The Smiths
+The Rolling Stones
+The Beatles
+
+
+
+

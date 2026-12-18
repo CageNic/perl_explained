@@ -1,0 +1,63 @@
+
+####################################
+# perl hash slices examined part10 #
+####################################
+
+###########################
+# hash slices cheat sheet #
+###########################
+
+##########################
+# slicing hash of hashes #
+##########################
+
+my %hash =
+           (
+            "UKbands" => {
+                          "band1" => "The Smiths" ,
+                          "band2" => "The Rolling Stones" ,
+                          "band3" => "The Beatles"                     
+                         } ,
+
+           "USAbands" => {
+                          "band1" => "The Afghan Whigs" ,
+                          "band2" => "The Smashing Pumpkins" ,
+                          "band3" => "Rage Against The Machine"
+                         }
+           ) ;
+           
+##############################
+# versions earlier than 5.20 #
+##############################
+		   
+my $subhash  = 'UKbands' ;               # choose the subhash
+
+my @list = ('band1', 'band2') ;          # choose the key or keys
+
+
+print join (  ("\n") , @{ $hash{$subhash} }{@list}  ) ;
+
+========
+produces
+========
+The Smiths
+The Rolling Stones
+
+
+################
+# version 5.20 #
+################
+
+my $sub = 'UKbands' ;                    # choose the subhash
+
+                                         # choose the key or keys                                       
+
+my %pull = %{ $hash{$sub} }{'band1' , 'band2'} ;
+
+print join ( (" ") , %pull ) , "\n" ;
+
+========
+produces
+========
+band2 The Rolling Stones band1 The Smiths
+

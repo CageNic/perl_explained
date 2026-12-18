@@ -1,0 +1,109 @@
+
+####################################
+# perl hash slices examined part13 #
+####################################
+
+#!/usr/bin/perl
+use strict ;
+use warnings ;
+use Data::Dumper ;
+
+my %hash = (
+             key1 => 'val1' ,
+             key2 => 'val2' ,
+             key3 => 'val3' ,
+             key4 => 'val4'
+           ) ;
+           
+my @select = ('key2' , 'key4') ;
+
+print "this version only keys\n" ;
+
+print join ("\n" , @hash{@select} ) , "\n" ;
+
+print "\n\n" ;
+
+# to get the same results as v5.20 with hash slices that print key and value
+
+my %selection = map { $_ => $hash{$_} } @select ;
+
+# print join ( " " , %selection ) , "\n" ;
+
+print "this version with dumper looks ok\n\n" ;
+
+print Dumper \%selection  ;
+
+print "\n" ;
+
+# but a better way is to work on the map line
+
+# and create a new array (not hash)
+# which maps the keys of %hash assigned to @select - to their corresponding value in %hash
+
+# and therefore we are dealing with an array slice and not a hash slice
+# but the array slice does print the key/value
+
+my @choice = map { $_ => $hash{$_} } @select ;
+
+print "this version assigning to an array\n\n" ;
+
+print join (" " , @choice ) , "\n" ;
+
+print "\n\n" ;
+
+# put it in a loop - wrong - treats key and value as individual element of array
+
+print "this version - a loop - treats each key/value as an array element not very good\n\n" ;
+
+foreach my $element (@choice)
+{
+ print "$element\n" ;
+}
+
+print "\n\n" ;
+
+
+
+
+
+
+print "this hash loop works - but is defeating the object slightly of a slice. A slice (in v5.20) doesn't need a loop to get keys and values\n\n" ;
+
+foreach my $key (keys %selection)
+{
+ print "$key\t$selection{$key}\n" ;
+}
+exit ;
+========
+produces
+========
+this version only keys
+val2
+val4
+
+
+this version with dumper looks ok
+
+$VAR1 = {
+          'key2' => 'val2',
+          'key4' => 'val4'
+        };
+
+this version assigning to an array
+
+key2 val2 key4 val4
+
+
+this version - a loop - treats each key/value as an array element - not very good
+
+key2
+val2
+key4
+val4
+
+
+this hash loop works - but is defeating the object slightly of a slice. A slice
+(in v5.20) doesn't need a loop to get keys and values
+
+key2    val2
+key4    val4

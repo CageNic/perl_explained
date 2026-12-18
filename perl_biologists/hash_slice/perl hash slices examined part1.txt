@@ -1,0 +1,43 @@
+
+###################################
+# perl hash slices examined part1 #
+###################################
+
+#==============================#
+# slicing a hash into an array #
+#==============================#
+
+Extract slices from a hash
+==========================
+
+
+Perl lets you extract slices from Perl hashes. Please look at the following code:
+
+# define a hash
+
+%cds = (
+            "Dr. Hook"         => "Sylvias Mother", 
+            "Rod Stewart"      => "Maggie May", 
+            "Andrea Bocelli"   => "Romanza",
+            "Kenny Rogers"     => "For the good times",
+            "Bee Gees"         => "One night only",
+            "Bonnie Tyler"     => "Hide your heart"
+            
+        ); 
+
+# we used the @ prefix because the return value represents a list
+
+# we need to supply the keys for which we wanted to extract the values 
+
+
+@slice = @cds{"Dr. Hook","Kenny Rogers","Bee Gees"}; 
+
+# we used the join function to print each string on a new line 
+
+print join("\n", @slice);
+========
+produces
+========
+Sylvias Mother
+For the good times
+One night only

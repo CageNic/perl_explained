@@ -1,0 +1,73 @@
+##################################
+# perl hash slices examined part #
+##################################
+
+
+#!/usr/bin/perl
+use strict ;
+use warnings ;
+
+my %hash = (
+            'breakfast' => {
+                            'entree' => 'eggs' ,
+                            'side'   => 'hash browns'
+                           } ,
+            'lunch' =>     {
+                            'entee' => 'panini' ,
+                            'side'  => 'apple'
+                           } ,
+            'dinner' =>    {
+                            'entree' => 'steak' ,
+                            'side'   => 'avocado'
+                           } 
+            ) ;
+
+foreach my $subhash (keys %hash)
+ {
+  print $subhash , "\n" ;
+  
+   foreach my $key ( keys $hash{$subhash} ) 
+    { 
+     print "$key\t$hash{$subhash}{$key}" , "\n" ;
+     
+    } 
+    print "\n" ;
+  }
+    
+print "\n" ;
+
+############
+# produces #
+############
+# breakfast
+# side    hash browns
+# entree  eggs
+
+# dinner
+# side    avocado
+# entree  steak
+
+# lunch
+# side    apple
+# entee   panini
+
+###############################################################
+# slices to get at nested data structures hash of hash values #
+###############################################################
+
+################################
+# get at the breakfast subhash #
+################################
+
+my ($slice1,$slice2) = @{ $hash{'breakfast'} } { ('entree','side') } ;
+
+print $slice1 , "\n" ;
+print $slice2 , "\n" ;
+
+############
+# produces #
+############
+# eggs
+# hash browns
+
+exit ;

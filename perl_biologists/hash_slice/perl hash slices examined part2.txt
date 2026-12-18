@@ -1,0 +1,190 @@
+
+###################################
+# perl hash slices examined part2 #
+###################################
+
+Instead of accessing one key at a time, you can access a list of keys:
+
+########################
+# create standard hash #
+########################
+
+       my %foo = ( 
+                   'one'  => 1,  
+                   'two'  => 2,
+                   'three'=> 3,
+                   'four' => 4
+                 );
+
+############################                 
+# print statement uses { } #
+############################
+
+           print @foo{ 'one', 'two' }, "\n";
+
+           print @foo{ 'three', 'four' }, "\n";
+
+################################################################   
+# You can assign values to them - using { } to create slice... #
+# ...when hash is undeclared                                   #
+################################################################
+
+#===============================#
+# stuffing a hash into an array #
+#===============================#
+
+ my %foo ;
+
+
+      @foo{'one','two'} = (1,2);
+
+      @foo{'three','four'} = (3,4);
+
+      foreach my $key (keys %foo)
+      {
+       print "$key\t$foo{$key}\n" ;
+      }
+exit ;
+
+#============================================#
+# cross-referencing/lookup for the hash keys #
+#============================================#
+
+For example, say that you had a list of elements and you wanted to check if certain items were in that list. The best way to do this is with a hash, generally, and it's very easy to set up such a hash for lookups:
+
+my @list = qw(foo bar baz);
+
+my %hash;
+
+@hash{@list} = ();    # needs the = () 
+                      # can't use @hash{@list} ;
+
+#===========================================#
+# test if an element is in @list            #
+#    by checking if the key exists in %hash #
+#===========================================#
+
+if (exists $hash{"foo"})
+{
+print "found foo\n";
+}
+
+
+#===============================================#
+# test if multiple (or all) elements            #
+#   of a list are present in the keys of a hash #
+#===============================================#
+
+
+
+####################################################################
+# note we use the exists function and not defined with hash slices #
+####################################################################
+
+#####################################
+# exists tests the keys of the hash #
+#####################################
+
+##########################################
+# defined tests if the keys have a value #
+##########################################
+
+######################################################################
+# since hash slices don't have values - they will returned undefined #
+######################################################################
+
+# exists
+========
+
+#!/usr/bin/perl
+
+use strict ;
+
+use warnings ;
+
+my @heroes = qw/batman spiderman superman thor silversurfer ironman hulk/;
+
+# A list of things that might be in @heroes or not
+
+my @find = qw/batman silversurfer hulk metalman/;
+
+# hashes and arrays can have the same names - @heroes %heroes
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+########################################
+# hash slices use curly braces {}      #
+#                                      #
+# array slices use square brackets []  #
+########################################
+
+my %hash;
+
+#########################################################
+# set all values in %hash from the keys in @heroes to  #
+# have the undefined value (but exist in the hash)      #
+#########################################################
+
+@hash{@heroes} = ();  # needs the = () can't be @hash{@heroes} ;
+
+# We look for @find in %hash rather than @heroes.
+
+foreach my $element (@find)
+
+    {
+     if( exists( $hash{$element} ) )
+
+      {
+       print "$element exists\n";
+      }
+
+       else
+
+         {
+               print "$element is unknown\n";
+         }
+
+     }
+========
+produces
+========
+batman exists
+silversurfer exists
+hulk exists
+metalman is unknown
+
+
+
+
+
+
+

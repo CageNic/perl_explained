@@ -1,0 +1,124 @@
+
+#=================================#
+# perl hash slices examined part6 #
+#=================================#
+
+#=====================#
+# perl hash of hashes #
+#=====================#
+
+#*************#
+# hash slices #
+#*************#
+
+# similar to parts 16a and 16b (if conditions)...
+
+#...accessing specific entries in the database with hash slices 
+
+#!/usr/bin/perl
+
+use strict ;
+use warnings ;
+
+my %hash = (
+            'doctor1' => {
+                      'key1' => 'an unearthly child' ,
+                      'key2' => 'the daleks' ,
+                           } ,
+					 
+            'doctor2' => {
+                      'key1' => 'power of the daleks' ,
+                      'key2' => 'the ice warriors' ,
+                      } 
+           );
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		   
+#*******************#
+# select single key #
+#*******************#
+
+my $subhash  = 'doctor1' ;                  # choose the subhash
+
+my @list = ('key1') ;                       # choose the key or keys
+                       
+print @{ $hash{$subhash} }{@list} , "\n" ;  
+
+# prints an unearthly child
+
+#**********************#
+# select multiple keys #
+#**********************#
+
+my $subhash  = 'doctor1' ;       # choose the subhash
+
+my @list = ('key1', 'key2') ;    # choose the key or keys
+
+print @{ $hash{$subhash} }{@list} , "\n" ;
+
+# prints an unearthly childthe daleks  
+
+#**************************************#
+# for a better output of multiple keys #
+# ...use either join or foreach loop   #
+#**************************************#
+
+# print join (  ("\n") , @{ $hash{$subhash} }{@list}  ) ;
+
+#==========#
+# produces #
+#==========#
+an unearthly child
+the daleks
+
+# or...
+
+foreach my $hashchoice ( @{ $hash{$subhash} }{@list}  )
+ {
+   print $hashchoice , "\n" ;
+ } 
+ exit ;
+ #==========#
+ # produces #
+ #==========#
+ an unearthly child
+ the daleks
+ 
+ 
+

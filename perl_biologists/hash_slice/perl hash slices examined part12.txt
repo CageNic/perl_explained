@@ -1,0 +1,41 @@
+
+####################################
+# perl hash slices examined part12 #
+####################################
+
+###########################
+# hash slices cheat sheet #
+###########################
+
+##################
+# slicing a hash #
+##################
+
+################
+# version 5.20 #
+################
+
+#!/usr/bin/perl
+use strict ;
+use warnings ;
+
+my %hash =
+           (
+            "band1" => "The Smiths" ,
+            "band2" => "The Rolling Stones" ,
+            "band3" => "The Beatles" ,                     
+            "band4" => "The Afghan Whigs" ,
+            "band5" => "The Smashing Pumpkins" ,
+            "band6" => "Rage Against The Machine"
+           ) ;
+
+my %slice = %hash{"band1","band2","band3"};
+
+print join ( (" ") , %slice );
+
+print "\n" ;
+
+========
+produces
+========
+band1 The Smiths band2 The Rolling Stones band3 The Beatles

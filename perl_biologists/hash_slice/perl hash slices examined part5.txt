@@ -1,0 +1,125 @@
+
+###################################
+# perl hash slices examined part5 #
+###################################
+
+#####################################
+# merging 2 hashes with hash slices #
+#####################################
+
+###############################################################
+# if the 2 hashes contain the same key with a different value #
+#                                                             #  
+# whichever hash is placed as the keys/values...              #
+#                                                             #
+# ...overides the hash that is being used a slice             #
+###############################################################
+
+###########################################################
+# the 2 hashes get merged into one of the existing hashes #
+###########################################################
+# a new hash is not created to contain both the hashes    #
+###########################################################
+ 
+       ##############################
+       # %hash_2 is the keys/values #
+       ##############################
+       
+       @hash_1{keys %hash_2} = values %hash_2 ; # %hash_2 overides %hash_1
+
+       ##############################
+       # %hash_1 is the keys/values #
+       ##############################
+
+       @hash_2{keys %hash_1} = values %hash_1 ; # %hash_1 overides %hash_2
+       
+############################################################
+# %hash_2 overides - contains same keys (different values) #
+############################################################
+
+#!/usr/bin/perl
+
+use strict ;
+use warnings ;
+
+my %hash_1 = (
+             "key1" => "value1" ,
+             "key2" => "value2" ,
+             "key3" => "value3"
+             ) ,
+
+my %hash_2 = (
+              "key1" => "value4" ,
+              "key2" => "value5" ,
+              "key3" => "value6"
+             ) ;
+
+#========================================#            
+# priority - keys %hash_2 values %hash_2 #
+#========================================#
+
+@hash_1{keys %hash_2} = values %hash_2 ;
+
+print values %hash_1 , "\n" ;
+
+#### or with a foreach loop ####
+
+foreach my $element (sort keys %hash_1)
+{
+ print "$element\t$hash_1{$element}\n" ;
+}
+
+exit ;
+==================
+produces             # %hash_2 values
+==================
+value5value4value6
+key1    value4
+key2    value5
+key3    value6
+==================
+
+############################################################
+# %hash_1 overides - contains same keys (different values) #
+############################################################
+
+my %hash_1 = (
+             "key1" => "value1" ,
+             "key2" => "value2" ,
+             "key3" => "value3"
+             ) ,
+
+my %hash_2 = (
+              "key1" => "value4" ,
+              "key2" => "value5" ,
+              "key3" => "value6"
+             ) ;
+             
+#========================================#            
+# priority - keys %hash_1 values %hash_1 #
+#========================================#
+
+@hash_2{keys %hash_1} = values %hash_1 ;
+
+print values %hash_2 , "\n" ;
+
+#### or with a foreach loop ####
+
+foreach my $element (sort keys %hash_2)
+{
+ print "$element\t$hash_2{$element}\n" ;
+}
+
+exit ;
+==================
+produces             # %hash_1 values
+==================
+value2value1value3
+key1    value1      
+key2    value2
+key3    value3
+==================
+
+
+
+

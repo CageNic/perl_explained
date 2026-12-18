@@ -1,0 +1,72 @@
+
+###################################
+# perl hash slices examined part9 #
+###################################
+
+###########################
+# hash slices cheat sheet #
+###########################
+
+##################################
+# slicing hash of hash of hashes #
+##################################
+
+#!/usr/bin/perl
+use strict ;
+use warnings ;
+my %hash = (
+            "doctor1" => {
+                          "episode" => {
+                                       "part1" => "marco polo" ,
+                                       "part2"  => "the daleks masterplan" ,
+                                       "part3" => "the gunfighters"
+                                       } ,
+                         } ,
+    
+            "doctor2" => {
+                          "episode" => 
+                                      {
+                                       "part1" => "the ice warriors" ,
+                                       "part2"  => "the faceless ones" ,
+                                       "part3" => "the mind robber"
+                                      }
+                          }
+		   ) ;
+##############################
+# versions earlier than 5.20 #
+##############################
+		   
+my $subhash  = 'doctor1' ;               # choose the subhash
+
+my $subsubhash = 'episode' ;             # choose the subsubhash
+
+my @list = ('part1', 'part2') ;          # choose the key or keys
+
+
+print join (  ("\n") , @{ $hash{$subhash}{$subsubhash } }{@list}  ) ;
+
+======================
+produces
+======================
+marco polo
+the daleks master plan
+
+################
+# version 5.20 #
+################
+
+my $sub = 'doctor1' ;                    # choose the subhash
+
+my $subsub = 'episode' ;                 # choose the subsubhash
+
+                                         # choose the key or keys                                       
+
+my %pull = %{ $hash{$sub}{$subsub} }{'part1' , 'part2'} ;
+
+print join ( (" ") , %pull ) , "\n" ;
+
+========
+produces
+========
+part2 the daleks masterplan     part1 marco polo
+		   

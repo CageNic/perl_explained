@@ -1,0 +1,125 @@
+
+#=================================#
+# perl hash slices examined part7 #
+#=================================#
+
+#=============================#
+# perl hash of hash of hashes #
+#=============================#
+
+#*************#
+# hash slices #
+#*************#
+
+# similar to part6 (hash slices - hash of hashes)
+
+#*********************************************************#
+# this deals with hash of hash of hashes - an extra level #
+#*********************************************************#
+
+#...accessing specific entries in the database with hash slices
+
+#!/usr/bin/perl
+
+use strict ;
+use warnings ;
+
+my %hash = (
+            "doctor1" => {
+                          "episode" => {
+                                       "part1" => "marco polo" ,
+                                       "part2"  => "the daleks masterplan"
+                                       } ,
+									   
+			   "companion" => {
+				           "female" => "Barbara" ,
+				           "male" => "Steven"	               
+                                        } ,
+                          } ,
+    
+            "doctor2" => {
+                          "episode" => 
+                                      {
+                                       "part1" => "the ice warriors" ,
+                                       "part2"  => "the faceless ones"
+                                      }
+                          }
+           ) ;
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+    
+    
+    
+    
+           
+      
+      
+		   
+#*******************#
+# select single key #
+#*******************#
+
+my $subhash  = 'doctor1' ;             # choose the subhash
+
+my $subsubhash = 'episode' ;           # choose the subsubhash
+    
+my @list = ('part1') ;                 # choose the key or keys
+
+print @{ $hash{$subhash}{$subsubhash} }{@list} , "\n" ;
+
+# prints marco polo
+
+#**********************#
+# select multiple keys #
+#**********************#
+
+my $subhash  = 'doctor1' ;             # choose the subhash
+
+my $subsubhash = 'episode' ;           # choose the subsubhash
+
+my @list = ('key1', 'key2') ;          # choose the key or keys
+
+print @{ $hash{$subhash}{subsubhash} }{@list} , "\n" ;
+
+# prints marco polothe daleks masterplan
+
+#**************************************#
+# for a better output of multiple keys #
+# ...use either join or foreach loop   #
+#**************************************#
+
+# print join (  ("\n") , @{ $hash{$subhash}{$subsubhash }{@list}  ) ;
+
+#==========#
+# produces #
+#==========#
+marco polo
+the daleks masterplan
+
+# or...
+
+foreach my $hashchoice ( @{ $hash{$subhash}{subsubhash} }{@list}  )
+ {
+   print $hashchoice , "\n" ;
+ } 
+ exit ;
+ #==========#
+ # produces #
+ #==========#
+ marco polo
+ the daleks masterplan

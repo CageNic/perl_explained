@@ -1,0 +1,65 @@
+
+###################################
+# perl hash slices examined part3 #
+###################################
+
+You perform a hash slice by using a list as a hash index
+
+For a hash slice use @ rather than $, 
+
+###################################################
+# print @hash{'key1'} - not - print $hash{'key1'} #
+###################################################
+
+Has slices allow access to multiple keys/values rather than a single key or having to use a loop for access to multiple keys
+
+when accessing multiple keys/values, can use qw to avoid quoting each key
+
+###########################################################################
+# print @hash{'key1','key2','key3') or print @hash {qw (key1 key2 key3) } #
+###########################################################################
+
+#!/usr/bin/perl
+
+use strict ;
+use warnings ;
+
+my %hash = (
+            "key1" => "value1" ,
+            "key2" => "value2" ,
+            "key3" => "value3"
+           ) ;
+#####################################
+# print key1 as per a standard hash #
+#####################################
+
+print $hash{'key1'} , "\n" ;
+
+#####################################
+# print key1 as a hash slice        #
+#####################################
+
+print @hash{'key1'} , "\n" ;
+
+#####################################
+# print all keys as a hash slice    #
+#####################################
+
+print @hash{'key1','key2','key3'} , "\n" ;
+
+###########################################
+# print all keys as a hash slice using qw #
+###########################################
+
+print @hash{ qw (key1 key2 key3) } , "\n" ;
+
+exit ;
+========
+produces
+========
+value1
+value1
+value1value2value3
+value1value2value3
+
+
