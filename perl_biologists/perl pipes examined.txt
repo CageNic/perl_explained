@@ -1,0 +1,38 @@
+
+#######################
+# perl pipes examined #
+#######################
+
+#!/usr/bin/perl
+use strict ;
+use warnings ;
+
+# piping the array to sort and uniq
+
+# needs a while loop
+
+my @array = qw(a a b b c d e h g z m u t) ;
+
+open (my $outpipe , '|-' , 'sort|uniq') ;
+
+while (my $lines = <@array>)
+{
+
+print $outpipe "$lines\n" ;
+}
+close $outpipe ;
+exit ;
+========
+produces
+========
+a
+b
+c
+d
+e
+g
+h
+m
+t
+u
+z
