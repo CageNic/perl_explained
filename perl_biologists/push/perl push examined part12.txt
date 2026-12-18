@@ -1,0 +1,95 @@
+##############################
+# perl push examined part 12 #
+##############################
+
+#
+# when creating a hash of arrays
+# decide whether just to replicate the file / data structure...
+# $hash{$key} = \@array / $hash{$key} = [@array]
+# or whether wanting to use push to match each array element to
+# its corresponding key
+# cannot have both methods in the same file
+
+
+#!/usr/bin/perl
+use strict ;
+use warnings ;
+use Data::Dumper ;
+use Carp ;
+
+# cat hoa.csv
+#################################
+# hashkey1,foo,bar,baz          #
+# hashkey2,bing,bang,bong       #
+# hashkey1,presto,do,very,besto #
+# hashkey2,don't,hold,back      #
+# hashkey1,like,a               #
+# hashkey2,shy,little,kid       #
+#################################
+
+my %hash ;
+open (my $fh,'<','hoa.csv') || croak "$!";
+while (my $lines = <$fh>) {
+	chomp $lines ;
+
+	my @array = split (/,/,$lines) ;
+	my $key = shift @array ;
+	# my ($key,@array) = split(/,/,$lines) ;
+	push (@{$hash{$key}},@array) ;
+}
+close $fh ;
+print "Dumper Output\n\n" ;
+print Dumper (\%hash) ;
+print "\n\n" ;
+
+print "Individual Output\n" ;
+print "@{ $hash{'hashkey1'} }" , "\n" ;
+print "@{ $hash{'hashkey2'} }" , "\n" ;
+
+print "\n\n" ;
+
+print "foreach loop output\n" ;
+foreach my $element (keys %hash) {
+	print "$element\t@{ $hash{$element} }\n" ;
+	}
+exit ;
+############
+# produces #
+############
+Dumper Output
+
+$VAR1 = {
+          'hashkey1' => [
+                          'foo',
+                          'bar',
+                          'baz',
+                          'presto',
+                          'do',
+                          'very',
+                          'besto',
+                          'like',
+                          'a'
+                        ],
+          'hashkey2' => [
+                          'bing',
+                          'bang',
+                          'bong',
+                          'dont',
+                          'hold',
+                          'back',
+                          'shy',
+                          'little',
+                          'kid'
+                        ]
+        };
+
+
+Individual Output
+foo bar baz presto do very besto like a
+bing bang bong dont hold back shy little kid
+
+
+foreach loop output
+hashkey1	foo bar baz presto do very besto like a
+hashkey2	bing bang bong dont hold back shy little kid
+

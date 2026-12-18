@@ -1,0 +1,62 @@
+
+############################
+# perl push examined part6 #
+############################
+
+#************************#
+# hash of hash of arrays #
+#************************#
+
+#***********************#
+# when to reference     #
+# when not to reference #
+#***********************#
+
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#
+# pushing an array onto an existing hash of hash key #
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#
+
+#!/usr/bin/perl
+use strict ;
+use warnings ;
+
+my %hash = (
+
+            alice => {
+                      singles => ["would","down in a hole"],
+                      albums => ["dirt","facelift"],    
+                     },
+					 
+           pearljam => {
+                        singles => ["jeremy","once"],
+                        albums => ["ten","vs"] 
+                       }
+          );
+		  
+# add some more elements of a new array to $hash{'alice'}->{'albums'}
+
+my @extra = ("jar of flies" , "sap") ;
+
+#################################################################
+# pushing an array to an existing array of the hash/subhash/key #
+#                                                               #
+# no need to reference                                          #                                          
+#################################################################
+
+push $hash{'alice'}->{'albums'} , @extra ;
+
+#*********************************************************#
+# print the whole hash of hash of arrays for alice albums #
+#*********************************************************#
+
+print join ((" " , @{ $hash{'alice'}{'albums'} } )) , "\n" ;
+
+exit ;
+
+############
+# produces #
+############
+
+dirt facelift jar of flies sap   # @extra included
+
+            

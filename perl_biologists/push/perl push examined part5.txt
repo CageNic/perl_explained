@@ -1,0 +1,43 @@
+
+############################
+# perl push examined part5 #
+############################
+
+#****************#
+# hash of arrays #
+#****************#
+
+#***********************#
+# when to reference     #
+# when not to reference #
+#***********************#
+
+# ...continuing from part4...
+
+#########################################################
+# reference - not reference an undefined hash key value #
+#########################################################
+
+$hash{'key1'} = @names ;     # incorrect
+
+$hash{'key1'} = \@names ;    # correct
+
+# $hash{'key1'} = @names...doesn't work as it is an undefined hash key value
+# ...that is expecting a scalar
+# what if we were to change the syntax...
+
+@{ $hash{'key1'} } = @names ;
+
+# so that is is a hash of arrays with an undefined hash key
+
+#*************#
+# ...it works #
+#*************#
+
+@{ $hash{'key1'} } = @names ;   # correct
+
+#==========#
+# produces #
+#==========#
+duncan mcleaod
+

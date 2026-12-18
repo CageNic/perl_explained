@@ -1,0 +1,60 @@
+
+############################
+# perl push examined part3 #
+############################
+
+#****************#
+# hash of arrays #
+#****************#
+
+#***********************#
+# when to reference     #
+# when not to reference #
+#***********************#
+
+##########################################################
+# this is a hash of arrays...                            #
+# ...array onto array is not array to scalar...          #
+# ...don't need to push reference of array to hash array #
+##########################################################
+
+#**************************************#
+# creating the hash array from scratch #
+#**************************************#
+
+#******************#
+# create the array #
+#******************#
+
+#!/usr/bin/perl
+use strict ;
+use warnings ;
+
+my @names = qw(duncan mcleaod) ;
+
+my %hash ;
+
+push @{ $hash{'key1'} } , @names ;
+
+print join ((" ", @{ $hash{'key1'} } )) , "\n"   ;
+
+#*****************************************#
+# do we need to reference the push array? #
+#*****************************************#
+
+# no - no because using the syntax @{ $hash{'key1'} }...
+# it's just like pushing an array to another array (part1)...
+#...which doesn't need to reference
+
+
+
+
+
+
+
+
+
+
+
+
+

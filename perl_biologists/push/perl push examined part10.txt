@@ -1,0 +1,75 @@
+
+#############################
+# perl push examined part10 #
+#############################
+
+#************************#
+# hash of hash of arrays #
+#************************#
+
+#******************#
+# printing methods #
+#******************#
+
+#***********************************************************#
+# how to print subhash, hash key, array values individually #
+# rather than the key and values in one syntax              #
+#***********************************************************#
+
+# ...previous loops have used...
+
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#
+# 2 foreach loops;                                                   #
+# 1st (foreach my $level_1) gets the subhashes "alice" "pearl jam"   #
+# 2nd, including the print statement...                              #
+#                                                                    #
+# foreach my $level_2 (keys $hash{$level_1})                         #
+#   {                                                                #
+#    print "subhash: $level_1 $level_2                               #
+#            \t @{ $hash{$level_1}{$level_2} }\n" ;                  #    
+#	                                                             #
+#	gets the hash keys AND array values; "singles" "albums"      #
+#                                            "ten"     "vs"          #
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#
+
+###################
+# to split it out #
+###################
+
+foreach my $level_1 (keys %hash)                                # subhash
+ {
+  print "subhash: $level_1\n" ;
+  
+  foreach my $level_2 ( keys %{ $hash{$level_1} } )             # keys
+   {
+    print "keys: $level_2\n" ;
+	
+	 foreach my $level_3 ( @{$hash{$level_1}{$level_2} } )  # values
+	  {
+           print "values: $level_3\n" ;
+          }	   
+   }	   
+ }
+======================
+produces
+======================
+subhash: alice
+keys: singles
+values: would
+values: down in a hole
+keys: albums
+values: jar of flies
+values: sap
+subhash: pearljam
+keys: singles
+values: jeremy
+values: once
+keys: albums
+values: ten
+values: vs
+
+
+ 
+ 
+
+ 

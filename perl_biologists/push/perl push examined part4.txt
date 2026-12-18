@@ -1,0 +1,50 @@
+
+############################
+# perl push examined part4 #
+############################
+
+#****************#
+# hash of arrays #
+#****************#
+
+#***********************#
+# when to reference     #
+# when not to reference #
+#***********************#
+
+#######################################
+# try a different method              #
+# ...not using push                   #
+#######################################
+
+# parts 1, 2, 3 work with push (not needing to reference)
+
+# ...but
+
+# ...hash key1 isn't really defined as having any values until you push the array
+
+# if you created the hash key as...
+
+$hash{'key1'} = @names ;     # incorrect
+
+############
+# produces #
+############
+Can't use string ("2") as an ARRAY ref while "strict refs" in use
+
+#********************************************************************#
+# ...this needs to be referenced...                                  #
+# ...as there is no existing array as the hash key's value           #
+# ...and therefore the hash key is expecting a scalar                #
+#********************************************************************#
+
+$hash{'key1'} = \@names ;    # correct
+
+############
+# produces #
+############
+duncan mcleaod
+
+
+
+

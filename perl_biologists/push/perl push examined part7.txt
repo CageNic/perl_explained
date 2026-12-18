@@ -1,0 +1,54 @@
+
+############################
+# perl push examined part7 #
+############################
+
+#************************#
+# hash of hash of arrays #
+#************************#
+
+#***********************#
+# when to reference     #
+# when not to reference #
+#***********************#
+
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#
+# pushing an array onto an undefined hash of hash key #
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#
+
+# does not work - as pushing an array onto a hash of hash key...
+# ..with no values, therefore scalar
+# cannot push array onto scalar
+
+# there needs to be an array already as the value
+
+#!/usr/bin/perl
+use strict ;
+use warnings ;
+
+my %hash = (
+
+            alice => {
+                      singles => ["would","down in a hole"],
+                      albums => undef    
+                     },
+					 
+           pearljam => {
+                        singles => ["jeremy","once"],
+                        albums => ["ten","vs"] 
+                       }
+          );
+		  
+# add some more elements of a new array to $hash{'alice'}->{'albums'}
+
+my @extra = ("jar of flies" , "sap") ;
+
+push $hash{'alice'}->{'albums'} , @extra ;
+
+#*********************************************************#
+# print the whole hash of hash of arrays for alice albums #
+#*********************************************************#
+
+print join ((" " , @{ $hash{'alice'}{'albums'} } )) , "\n" ;
+
+# Not an ARRAY reference

@@ -1,0 +1,50 @@
+
+###############################################
+# perl push the keys of hash into array part2 #
+###############################################
+
+# as per part1, but not using a defined value in the hash
+
+# hash value not really needed...
+
+# ...as it is the hash key being pushed onto the array
+
+#!/usr/bin/perl
+use strict ;
+use warnings ;
+
+my @unique ;
+my %hash_1 ;
+my %hash_2 ;
+
+open (FILE1 , "file1") ;
+
+while (my $lines = <FILE1>)
+{
+ chomp $lines ;
+
+ my @array_1 = split (/,/ , $lines) ;
+
+  $hash_1{$array_1[0]} = undef ;
+}
+close FILE1 ;
+
+open (FILE2,"file2") ;
+
+while (my $lines = <FILE2>)
+{
+ chomp $lines ;
+
+ my @array_2 = split (/,/ , $lines) ;
+
+  $hash_2{$array_2[0]} = undef ;
+}
+close FILE2 ;
+
+ foreach (keys %hash_1)
+ {
+  push (@unique , $_) unless exists $hash_2{$_} ;
+ }
+ print "@unique\n" ;
+
+exit ;

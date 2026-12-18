@@ -1,0 +1,128 @@
+
+###############################################
+# perl push the keys of hash into array part3 #
+###############################################
+
+# note that using push...the ( ) is optional
+
+# parts1 and 2 are ok - but they produce a report on 1 file only
+
+# we can add an extra report to get what is exclusive to both files...
+
+# ...by adding another foreach loop, another push
+
+########################################################
+# foreach (keys %hash_1)                               #
+# {                                                    #
+# push (@unique_1 , $_) unless exists $hash_2{$_} ;    #
+# }                                                    #
+#  foreach (keys %hash_2)                              #
+#   {                                                  #
+#    push @unique_2 , $_ unless exists $hash_1{$_} ;   #
+#   }                                                  #
+#                                                      #
+# print "@unique_1 not in $file2\n" ;                  #
+# print "@unique_2 not in $file1\n" ;                  #
+########################################################
+
+# push @unique_1 , $_ unless exists $hash2{$_} gets unique keys in file1
+
+# push @unique_2 , $_ unless exists $hash1{$_} gets unique keys in file2
+
+print "@unique_1 not in $file2\n" ;   # prints unique to file1     
+
+print "@unique_2 not in $file1\n" ;   # prints unique to file2
+
+# keys commom to both are not printed
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#!/usr/bin/perl
+
+use strict ;
+use warnings ;
+
+my @unique_1 ;
+my @unique_2 ;
+my %hash_1 ;
+my %hash_2 ;
+my $file1 = "file1" ;
+my $file2 = "file2" ;
+
+open (FILE1 , "$file1") ;
+
+while (my $lines = <FILE1>)
+{
+ chomp $lines ;
+
+ my @array_1 = split (/,/ , $lines) ;
+
+  $hash_1{$array_1[0]}=undef ;
+}
+close FILE1 ;
+
+open (FILE2,"$file2") ;
+
+while (my $lines = <FILE2>)
+{
+ chomp $lines ;
+
+ my @array_2 = split (/,/ , $lines) ;
+
+  $hash_2{$array_2[0]}=undef ;
+}
+close FILE2 ;
+
+foreach (keys %hash_1)
+{
+ push (@unique_1 , $_) unless exists $hash_2{$_} ;
+}
+  foreach (keys %hash_2)
+   {
+    push @unique_2 , $_ unless exists $hash_1{$_} ;
+   }
+
+print "@unique_1 not in $file2\n" ;
+print "@unique_2 not in $file1\n" ;
+
+exit ;
+========
+produces
+========
+key 100 not in file2
+key6 key7 not in file1

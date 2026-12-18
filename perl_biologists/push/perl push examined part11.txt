@@ -1,0 +1,56 @@
+
+#############################
+# perl push examined part11 #
+#############################
+
+# hash of arrays
+
+# the difference between using push and not using push
+
+# note that if you...
+# $names{ $key } = \@values;
+# or more familiar...
+# $names{$key} = [@values] ;
+
+# ...in order to create the hash of arrays...
+# it creates it, but in the case of "boys" being the hash key..
+# there are two "boys" keys...it only takes 1 (as no duplicate keys)
+# but if you use the push method...
+# ...it appends all the elements in both sections
+# to the 1 "boys" key
+
+#!/usr/bin/perl
+use strict ;
+use warnings ;
+
+my %names ; # hash to hold arrays
+
+my @sample_data = ("boys:ted:bill:fred","girls:jane:amy",
+                   "cats:tom:tigger","dogs:spot:buster",
+                   "boys:stan:the:man"
+                  ) ;
+
+foreach my $element ( @sample_data ) {
+
+# $key gets 1st element of each section
+# other elements are directly assigned to @values
+
+my ($key, @values) = (split /:/,$element) ;
+
+# $names{ $key } = \@values;
+# or more familiar...
+# $names{$key} = [@values] ;
+
+push (@{$names{$key}} , @values) ;
+}
+foreach my $thing (keys %names ) {
+  print "$thing \t @{ $names{$thing} } \n";
+}
+exit ;
+############
+# produces #
+############
+# cats 	 tom tigger 
+# girls  jane amy 
+# dogs 	 spot buster 
+# boys 	 ted bill fred stan the man

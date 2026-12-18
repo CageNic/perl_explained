@@ -1,0 +1,112 @@
+
+############################
+# perl push examined part2 #
+############################
+
+#****************#
+# hash of arrays #
+#****************#
+
+#***********************#
+# when to reference     #
+# when not to reference #
+#***********************#
+
+##########################################################
+# this is a hash of arrays...                            #
+# ...array onto array is not array to scalar...          #
+# ...don't need to push reference of array to hash array #
+##########################################################
+
+my %hash = (
+            "key1"=>["Jim","Dougie"] 
+           ) ;
+
+print join ((" ", @{ $hash{'key1'} } )) , "\n"   ;
+
+############
+# produces #
+############
+Jim Dougie
+
+# create an array to add to the 2 elements of key1
+
+my @extranames = qw(duncan mcleaod) ;
+
+#*****************************************#
+# do we need to reference the push array? #
+#*****************************************#
+
+# no - no because using the below syntax @{ $hash{'key1'} }...
+# ...even the it is a hash (of arrays)...
+# ...we are just pushing the array (@extraname)...
+# ...to an other array ["Jim","Dougie"]
+
+# it's just like pushing an array to another array (part1)...
+#...which doesn't need 
+
+push @{ $hash{'key1'} } , @extranames ;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+###########################################
+# 3 ways to print and get the same result #
+#                                         #
+# loop method can include key (optional)  #
+########################################### 
+
+#=========================#
+# @{$hash{'key1'}} method #
+#=========================#
+
+print join ((" " , @{ $hash{'key1'} } )) , "\n" ;  
+
+#**************************************#
+# each array element of key1 at a time #
+#**************************************#
+
+print $hash{'key1'}->[0] , "\n" ; 
+print $hash{'key1'}->[1] , "\n" ; 
+print $hash{'key1'}->[2] , "\n";
+print $hash{'key1'}->[3] , "\n";
+
+#*********************************#
+# loop through the hash of arrays #
+#*********************************#
+
+foreach my $element (sort keys %hash)
+{
+ print "hash key $element; @{$hash{$element}}\n" ;
+}
+exit ;
+#==========#
+# produces #
+#==========#
+Jim Doogie
+Jim Doogie duncan mcleaod
+Jim
+Doogie
+duncan
+mcleaod
+hash key key1; Jim Doogie duncan mcleaod

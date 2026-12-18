@@ -1,0 +1,44 @@
+
+############################
+# perl push examined part8 #
+############################
+
+#************************#
+# hash of hash of arrays #
+#************************#
+
+#***********************#
+# when to reference     #
+# when not to reference #
+#***********************#
+
+...continued from part7
+
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#
+# pushing an array onto an undefined hash of hash key #
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#
+
+#*******************************************#
+# but to get it to work (part7 did not work #
+#*******************************************#
+
+###############################
+# using push - not referenced #
+###############################
+
+# change...
+
+push $hash{'alice'}->{'albums'} , @extra ;
+
+# to...
+
+push @{ $hash{'alice'}->{'albums'} } , @extra ; # no need to reference
+                                                # because using @{$hash{...
+                                                # syntax
+# or ...
+
+###############################
+# not using push - referenced #
+###############################
+
+$hash{'alice'}->{'albums'} = \@extra ;

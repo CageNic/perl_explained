@@ -1,0 +1,58 @@
+
+############################
+# perl push examined part9 #
+############################
+
+#************************#
+# hash of hash of arrays #
+#************************#
+
+#******************#
+# printing methods #
+#******************#
+
+#!/usr/bin/perl
+use strict ;
+use warnings ;
+
+my %hash = (
+
+            alice => {
+                      singles => ["would","down in a hole"],
+                      albums =>  ["dirt","facelift","sap","jar of flies"]   
+                     },
+					 
+           pearljam => {
+                        singles => ["jeremy","once"],
+                        albums =>  ["ten","vs"] 
+                       }
+          );
+		  
+#*********************************************************#
+# print the whole hash of hash of arrays for alice albums #
+#*********************************************************#
+
+print join ((" " , @{ $hash{'alice'}{'albums'} } )) , "\n" ;
+
+#*****************************************************************#
+# print specific elements of hash of hash arrays for alice albums #
+#*****************************************************************#
+
+print $hash{'alice'}->{'albums'}->[0] , "\n" ;
+print $hash{'alice'}->{'albums'}->[1] , "\n" ;
+print $hash{'alice'}->{'albums'}->[2] , "\n" ;
+print $hash{'alice'}->{'albums'}->[3] , "\n" ;
+
+#*****************************************#
+# loop over entire hash of hash of arrays #
+#*****************************************#
+
+foreach my $level_1 (keys %hash)   # subhash
+ {
+  foreach my $level_2 (keys $hash{$level_1})   # keys and values
+   {
+    print "subhash: $level_1 $level_2 \t @{ $hash{$level_1}{$level_2} }\n" ;     
+   }	   
+ }
+exit ;
+            

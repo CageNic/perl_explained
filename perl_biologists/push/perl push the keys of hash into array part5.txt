@@ -1,0 +1,36 @@
+
+###############################################
+# perl push the keys of hash into array part5 #
+###############################################
+
+########################################
+# tidying it up with the join function #
+########################################
+
+foreach (keys %hash_1)
+ {
+  push (@unique_1 , $_) unless exists $hash_2{$_} ;
+ }
+  foreach (keys %hash_2)
+   {
+    push @unique_2 , $_ unless exists $hash_1{$_} ;
+   }
+   
+   foreach (keys %hash_1)
+    {
+     push (@dups , $_) if exists $hash_2{$_} ;
+    }
+	
+ print join ( "\n" , ( "@unique_1 in file1 only" )  ) , "\n" ; 
+ print join ( "\n" , ( "@unique_2 in file2 only" )  ) , "\n" ;
+ print join ( "\n" , ( "@dups in both files"     )  ) , "\n" ;
+ 
+ 
+ exit
+
+========
+produces
+========
+key 100 in file1 only
+key6 key7 in file2 only
+key5 key2 key4 key1 key3 in both files

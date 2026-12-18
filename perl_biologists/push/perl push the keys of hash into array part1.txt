@@ -1,0 +1,114 @@
+
+###############################################
+# perl push the keys of hash into array part1 #
+###############################################
+
+# identify unique elements of that array
+
+# script dictates which file/element to be unique
+
+# in this script - it's unique to file1
+
+# so just because there are unique keys (before array is created) in file2...
+
+# ...not scripted to pick up from file2
+
+cat file1
+==========================================================================
+key1,hello,hello again,hello
+key2,hello,hello my friend,hello
+key3,hello, been a while,you look good
+key4,hello,into the flood again,hello
+key5,hello,same old trip it was back then,hello
+key 100, i am unique to file1 - key of 100 unique to file1 script picks up
+==========================================================================
+
+cat file2
+==========================================================================
+key1,join us,an array,hello
+key2,join us,an array,hello
+key3,join us,an array,you look good
+key4,join us,an array,hello
+key5,join us,an array,hello
+key6, exclusive to file2 but not file1 - so script doesn't pick it up
+key7, exclusive to file2 but not file1 - so script doesn't pick it up
+==========================================================================
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#!/usr/bin/perl
+use strict ;
+use warnings ;
+
+my @unique ;
+my %hash_1 ;
+my %hash_2 ;
+
+open (FILE1 , "file1") ;
+
+while (my $lines = <FILE1>)
+{
+ chomp $lines ;
+
+ my @array_1 = split (/,/ , $lines) ;
+
+  $hash_1{$array_1[0]}=$array_1[1] ;
+}
+close FILE1 ;
+
+open (FILE2,"file2") ;
+
+while (my $lines = <FILE2>)
+{
+ chomp $lines ;
+
+ my @array_2 = split (/,/ , $lines) ;
+
+  $hash_2{$array_2[0]}=$array_2[1] ;
+}
+close FILE2 ;
+
+ foreach (keys %hash_1)
+ {
+  push (@unique , $_) unless exists $hash_2{$_} ;
+ }
+ print "@unique\n" ;
+
+exit ;
+========
+produces
+========
+key 100
