@@ -1,0 +1,55 @@
+
+##########################################
+# perl transforming lists with map part2 #
+##########################################
+
+# map is not restricted to having one output per input
+
+# if @inputnumbers is the input...
+
+# ...then, separated by a comma
+
+# ...the 1st output can is $_ (a simple print of @inputnumbers)
+
+# ...the 2nd output is 2 * $_ (each element of @inputnumbers x 2)
+
+# notice on the hash...
+
+# ...key is the @inputnumbers , value is the 2 * $_
+
+
+#!usr/bin/perl
+use strict ;
+use warnings ;
+
+my @inputnumbers = qw(1 2 3 4 5 6 7 8 9 10) ;
+
+my @result = map { $_ , 2 * $_ } @inputnumbers ;
+
+my %hash = @result ;
+
+foreach my $item (keys %hash)
+ {
+  print "$item\t$hash{$item}\n" ;
+ }
+
+print join ( (" ") , @result ) , "\n" ;
+
+exit ;
+#==========#
+# produces #
+#==========#
+# 3       6
+# 2       4
+# 6       12
+# 10      20
+# 1       2
+# 5       10
+# 9       18
+# 4       8
+# 7       14
+# 8       16
+
+# 1 2 2 4 3 6 4 8 5 10 6 12 7 14 8 16 9 18 10 20
+
+

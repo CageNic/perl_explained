@@ -1,0 +1,39 @@
+
+##########################################
+# perl transforming lists with map part4 #
+##########################################
+
+# in part3 we used { $_ , 2 * $_ }
+
+#  and the $_ is the key, the 2 * $_ is the value
+
+# sometimes we are not interested in a value, so the 2 * $_ is irrelevant
+
+# we can specify the 2nd output option...
+
+# ...as something repeated through all the values (2nd output)
+
+# the value is undefined (or they could be a defined number or string)
+
+# the keys are the elements of @names; bob, dave, mike, jim
+
+#!/usr/bin/perl
+use strict ;
+use warnings ;
+
+my @names = qw(bob dave mike jim) ;
+
+my $person = 'bob' ;
+
+my %hash = map { $_ , undef } @names ;
+
+if ( exists $hash{$person} )
+ {
+  print "$person is in the list" , "\n" ;
+ }
+ exit ;
+ #==========#
+ # produces #
+ #==========#
+ # bob is in the list
+ 

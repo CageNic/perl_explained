@@ -1,0 +1,46 @@
+
+##########################################
+# perl transforming lists with map part1 #
+##########################################
+
+# map operator transforms one list into another
+
+# it has a similar syntax to grep
+
+#!usr/bin/perl
+use strict ;
+use warnings ;
+
+my @inputnumbers = qw(1 2 3 4 5 6 7 8 9 10) ;
+my @result = map $_ + 100 , @inputnumbers ;
+
+# ...or
+
+my @result = map {$_ + 100} @inputnumbers ;
+
+my @result = map ($_ + 100 , @inputnumbers) ;
+
+
+print join ( (" ") , @result ) , "\n" ;
+
+# ...or 
+
+foreach my $element (@inputnumbers)
+ {
+  print $element + 100 , "\n" ;
+ }
+exit ; 
+
+#=========================================#
+# produces                                #
+#=========================================#
+# 101 102 103 104 105 106 107 108 109 110 #
+#=========================================#
+
+
+
+
+
+
+
+
