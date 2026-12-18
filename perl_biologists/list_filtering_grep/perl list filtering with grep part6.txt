@@ -1,0 +1,54 @@
+
+#######################################
+# perl list filtering with grep part6 #
+#######################################
+
+# grep a hash of arrays
+
+#!/usr/bin/perl
+use strict ;
+use warnings ;
+
+# hash reference
+
+# grep (use ! to search for array values not containing string "local")
+
+my @search_array ; # array to hold search pattern
+
+my $hash = {
+          'key1' => [
+                           'nfs01',
+                           'nfs02',
+                           'nfs03',
+                           'localvmfs',
+                           'localvmfs'
+                           ],
+          'key2' => [
+                           'nfs01',
+                           'localvmfs',
+                           'localvmfs'
+                           ],
+          'key3' => [
+                           'nfs01',
+                           'localvmfs',
+                           'localvmfs'
+                           ]
+             };
+foreach my $key ( keys %$hash )   # %$hash - as hash reference
+ {  
+  @search_array = grep { !/local/i } @{ $hash->{$key} };
+	  
+   print @search_array , "\n" ;       # gives array values not key
+	  
+   print "$key\t@search_array\n" ;    # gives hash keys and array values
+}
+exit
+#==========#
+# produces #
+#==========#
+nfs01                      # @search_array
+key2    nfs01              # $key\t@search_array     
+nfs01nfs02nfs03            # @search_array
+key1    nfs01 nfs02 nfs03  # $key\t@search_array
+nfs01                      # @search_array
+key3    nfs01              # $key\t@search_array    

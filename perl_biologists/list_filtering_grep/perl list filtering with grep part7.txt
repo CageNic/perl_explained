@@ -1,0 +1,56 @@
+
+#######################################
+# perl list filtering with grep part7 #
+#######################################
+
+#!/usr/bin/perl
+use strict ;
+use warnings ;
+use feature 'say' ;
+
+# the men exist in both - the ladies only in the second
+
+my %worksheet_1 = (
+                   1 => 'Andy Murray' ,
+                   2 => 'Novak' ,
+                   3 => 'Roger'
+                  ) ;
+                  
+    my %worksheet_2 = (
+                   1 => 'Andy Murray' ,
+                   2 => 'Novak' ,
+                   3 => 'Roger' ,
+                   4 => 'Serena' ,
+                   5 => 'Ana' ,
+                   6 => 'Martina'
+                  ) ;                 
+my @small_list = values %worksheet_1 ;
+my @big_list = values %worksheet_2 ;
+
+my %all_players = map { $_ => 1 } @small_list;
+
+##########
+
+# not grep - use ! on hash value (!$all_players = reverse grep), do not use !grep
+
+my @uncommon = grep { !$all_players{$_} } @big_list; 
+
+##########
+
+my @common = grep { $all_players{$_} } @big_list;
+
+say join ("\n" , @common) , "\n\n";
+say join ("\n" , @uncommon) , "\n\n";
+
+exit ;
+############
+# produces #
+############
+Andy Murray
+Novak
+Roger
+
+
+Ana
+Martina
+Serena

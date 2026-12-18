@@ -1,0 +1,60 @@
+
+#######################################
+# perl list filtering with grep part1 #
+#######################################
+
+# in a list context (using an @array)...
+
+# ... the grep operator returns a list of all such selected items
+
+# in a scalar context (using a $scalar)...
+
+# ... grep returns teh number of selected items
+
+
+
+# note the various syntaxes that can be used with grep
+
+# note that grep much like =~ m/ / uses the / / around its expression
+
+#!/usr/bin/perl
+use strict ;
+use warnings ;
+
+my @colours = qw(blue black red green white orange) ;
+
+my @results_1 = grep /^bl/ , @colours ;
+
+my @results_2 = grep {/black/} @colours ;
+
+my @results_3 = grep (/black/ , @colours) ;
+
+my $test = 'blue' ; my @results_4 = grep /$test/ , @colours ;
+
+my $results_1 = grep /^bl/ , @colours ;
+
+my $results_2 = grep /black/ , @colours ;
+
+print join ( (" ") , @results_1 ) , "\n" ;
+print join ( (" ") , @results_2 ) , "\n" ;
+print join ( (" ") , @results_3 ) , "\n" ;
+print join ( (" ") , @results_4 ) , "\n" ;
+print join ( (" ") , $results_1 ) , "\n" ;
+print join ( (" ") , $results_2 ) , "\n" ;
+
+exit ;
+#===============#
+# produces      #
+#===============#
+# blue black
+# black
+# black
+# blue
+# 2
+# 1
+
+
+
+
+
+

@@ -1,0 +1,62 @@
+
+#######################################
+# perl list filtering with grep part5 #
+#######################################
+
+# ...from part4
+
+# how to get a combined count for the expression
+
+# add a $var ($count)...
+
+# ...assign it to totalling the running count var ($homer)
+
+##########################
+# the clear code version #
+##########################
+
+#!/usr/bin/perl
+use strict ;
+use warnings ;
+
+my $count ;
+my $homer ;
+
+open (FILE,"hom.txt") ;
+
+while (my $lines = <FILE>)
+{
+  chomp $lines ;
+  
+  my @array = split (/,/ , $lines) ;
+
+  my @homer = grep ( /ho/i , @array ) ; # matching pattern
+  
+  $homer = grep ( /ho/i , @array ) ;    # matching pattern - running count
+   
+  $count += $homer ;                    # matching pattern - combined count                    
+  
+  print join ((" ") , @homer) , "\n" ;   
+	
+  print $homer , "\n" ;  
+ }
+close FILE ; 
+
+print $count , "\n" ;                          
+
+exit ;
+#==========#
+# produces #
+#==========#
+# homer home house hoff
+# 4
+# homer
+# 1
+# house
+# 1
+# hoff
+# 1
+
+# 7
+
+

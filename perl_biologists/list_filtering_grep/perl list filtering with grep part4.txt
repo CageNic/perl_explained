@@ -1,0 +1,69 @@
+
+#######################################
+# perl list filtering with grep part4 #
+#######################################
+
+# using grep to search expressions from a file
+
+# the var ($homer) to count the occurence of expressions works...
+
+# ...it counts occurences rather than lines with the expression
+
+# ...as per command line grep (grep -c)...
+
+# ...where you need to substitute space for new line
+
+# but the count is a running count
+
+# if you put the "print $homer" after the "close FILE"...
+
+# ...it only prints the last line count
+
+cat hom.txt
+============================
+homer,home,hamish,house,hoff
+black,homer
+house,blue
+hoff
+============================
+
+#!/usr/bin/perl
+use strict ;
+use warnings ;
+
+my $homer ;
+
+open (FILE,"hom.txt") ;
+
+while (my $lines = <FILE>)
+{
+  chomp $lines ;
+  
+   my @array = split (/,/ , $lines) ;
+
+   my @homer = grep ( /ho/i , @array ) ;    # matching pattern
+  
+   $homer = grep ( /ho/i , @array ) ;       # count matching pattern
+  
+    print join ((" ") , @homer) , "\n" ;   
+	
+	print $homer , "\n" ;  
+}
+close FILE ; 
+
+print $homer , "\n" ;
+
+exit ;
+#==========#
+# produces #
+#==========#
+# homer home house hoff
+# 4
+# homer
+# 1
+# house
+# 1
+# hoff
+# 1
+
+# 1      # from print $homer - after close FILE

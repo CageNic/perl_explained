@@ -1,0 +1,22 @@
+
+#######################################
+# perl list filtering with grep part2 #
+#######################################
+
+# using the "or" operator when searching for several expressions
+
+#!/usr/bin/perl
+use strict ;
+use warnings ;
+
+my @colours = qw(blue black red green white orange) ;
+
+my @results = grep /blue/ || /red/ || /white/ , @colours ;
+
+print join ( (" ") , @results ) , "\n" ;
+
+exit ;
+#==========#
+# produces #
+#==========#
+# blue red white

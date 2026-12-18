@@ -1,0 +1,44 @@
+
+#######################################
+# perl list filtering with grep part3 #
+#######################################
+
+# using $_
+
+# numeric values in an array
+
+# when determining whether there are elements greater than etc...
+
+# ...use the $_ variable
+
+#!/usr/bin/perl
+use strict ;
+use warnings ;
+
+my @numbers = qw(1 2 3 4) ;
+
+my @results = grep $_ > 2 , @numbers ;
+
+print join ( (" ") , @results ) , "\n" ;
+
+#==========#
+# produces #
+#==========#
+# 3 4
+
+# or ...
+
+foreach my $element (@numbers)
+ {
+  if ($element > 2)
+   {
+    print "$element " ;
+   }	
+ }
+ 
+ exit ;
+ 
+#==========#
+# produces #
+#==========#
+# 3 4
