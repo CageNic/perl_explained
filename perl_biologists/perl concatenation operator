@@ -1,0 +1,41 @@
+
+###############################
+# perl concatenation operator #
+###############################
+
+# The dot . is a string concatenation operator...
+# ... $a .= $b means "stick $b at the end of $a"
+
+### concatenating a string directly to the previously declared variable
+
+my $string = "foo";
+
+$string .= "bar";
+
+print $string;
+
+################################################
+
+# concatenating 2 variables
+
+my $var_1 = "hello" ;
+my $var_2 = "world" ;
+
+print $var_1 .= $var_2 , "\n" ;
+
+################################################
+
+my $file = "http://www.example.com/myfile" ;
+
+print $file .= ".mp3" , "\n" ;
+
+exit ;
+
+############
+# produces #
+############
+foobar
+helloworld
+http://www.example.com/myfile.mp3
+
+
