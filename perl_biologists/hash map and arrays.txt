@@ -1,0 +1,71 @@
+
+######################################################################
+# the difference between using map when assigning an array to a hash #
+#                                                                    #
+# and not using map when assigning an array to a hash                #
+######################################################################
+
+#!/usr/bin/perl
+use strict ;
+use warnings ;
+
+#########################################
+# directly assigning an array to a hash #
+#########################################
+
+# note the pattern...'bob' is the key, 'dave' is the value to the key 'bob'
+
+my @names = qw(bob dave mike jim) ;
+
+my %hash = @names ;
+
+print $hash{'bob'} , "\n" ;
+
+#==========#
+# produces #
+#==========#
+# dave
+
+# the array must contain an even amount...if there is an additional element...
+
+@names = qw(bob dave mike jim pete) ; # the key pete does not have a following value
+
+print $hash{'pete'} , "\n" ;
+
+#==========#
+# produces #
+#==========#
+# Odd number of elements in hash assignment
+# Use of uninitialized value $hash{"pete"} in print
+
+#############
+# using map #
+#############
+
+# map gives each key ($_) a value ("empty hash value")
+
+# note the pattern...'bob' is the key, 'empty hash value' is the value to the key 'bob'
+
+%hash = map { $_ , "empty hash value" } @names ;
+
+print $hash{'bob'} , "\n" ;
+
+exit ;
+#==========#
+# produces #
+#==========#
+# empty hash value
+
+##################################################################
+# if we wanted all the array elements to be the keys of the hash #
+##################################################################
+
+my %hash = keys @names ;
+
+####################################################################
+# if we wanted all the array elements to be the values of the hash #
+####################################################################
+
+my %hash = values @names ;
+
+
