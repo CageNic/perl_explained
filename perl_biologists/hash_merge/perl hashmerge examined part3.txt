@@ -1,0 +1,84 @@
+
+########################################
+# perl combining hashes examined part3 #
+########################################
+
+#==========================#
+# 2 hashes into a new hash #
+#==========================#
+
+*****************************************************
+* perl slices merge 2 hashes into an existing array *
+*****************************************************
+
+#==============#
+# from 2 files #
+#==============#
+
+cat hashmash1.txt
+========================================
+id101,bbc
+id102,itv
+id103,c4
+id104,c5
+========================================
+
+cat hashmash2.txt
+========================================
+sci-fi,doctor who
+drama,minder
+comedy,the comic strip presents
+soap,neighbours
+========================================
+
+#!/usr/bin/perl
+use strict ;
+use warnings ;
+
+my %hash_1 ;
+my %hash_2 ;
+
+open (FILE1,"hashmash1.txt") ;
+while (my $lines = <FILE1>)
+{
+ chomp $lines ;
+
+ my @array_1 = split (/,/ , $lines) ;
+
+ $hash_1{$array_1[0]} = $array_1[1] ;
+}
+close FILE1 ;
+
+open (FILE2,"hashmash2.txt") ;
+while (my $lines = <FILE2>)
+{
+ chomp $lines ;
+
+ my @array_2 = split (/,/ , $lines) ;
+
+ $hash_2{$array_2[0]} = $array_2[1] ;
+}
+close FILE2 ;
+
+
+my %newhash = (%hash_1,%hash_2) ;
+
+foreach my $key (keys %newhash)
+{
+ print "key: $key\tvalue: $newhash{$key}\n" ;
+}
+exit ;
+
+
+===============================================
+produces
+===============================================
+key: soap        value: neighbours
+key: id103        value: c4
+key: drama        value: minder
+key: id102        value: itv
+key: id101        value: bbc
+key: id104        value: c5
+key: sci-fi        value: doctor who
+key: comedy        value: the comic strip presents
+===============================================

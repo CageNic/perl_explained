@@ -1,0 +1,61 @@
+
+########################################
+# perl combining hashes examined part5 #
+########################################
+
+############################
+# combining hash of arrays #
+############################
+
+#!/usr/bin/perl
+
+use strict ;
+use warnings ;
+use Hash::Merge qw(merge) ;
+use Data::Dumper ;
+
+my %hasharray_1 = (
+                   "key1" => ["this","is","an","arraykey1"] ,
+                   "key2" => ["this","is","an","arraykey2"] 
+                  ) ;
+
+my %hasharray_2 = (
+                   "key1" => ["add","this","to","key1array"] ,
+                   "key2" => ["add","this","to","key2array"]
+                  ) ;
+
+# dereference the hashes
+
+my %merged = %{ merge ( \%hasharray_1 , \%hasharray_2 ) } ; 
+
+print Dumper (%merged) , "\n" ;
+
+exit ;
+========
+produces
+========
+$VAR1 = 'key2';
+$VAR2 = [
+         'this',
+         'is',
+         'an',
+         'arraykey2',
+         'add',
+         'this',
+         'to',
+         'key2array'
+       ];
+$VAR3 = 'key1';
+$VAR4 = [
+         'this',
+         'is',
+         'an',
+         'arraykey1',
+         'add',
+         'this',
+         'to',
+         'key1array'
+       ];
+
+
+

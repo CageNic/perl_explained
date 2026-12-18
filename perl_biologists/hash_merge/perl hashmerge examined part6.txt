@@ -1,0 +1,176 @@
+
+########################################
+# perl combining hashes examined part6 #
+########################################
+
+############################
+# combining hash of arrays #
+############################
+
+########################################
+# creating 2 hash of arrays from files #
+########################################
+
+##################################################################
+# declaring a master hash of arrays                              #
+#                                                                #
+# merging the 2 hash of arrays (from files) into the master hash #
+##################################################################
+
+cat file1
+==============================================
+key1,arrayelement1,arrayelement2,arrayelement3
+key2,arrayelement1,arrayelement2,arrayelement3
+key3,arrayelement1,arrayelement2,arrayelement3
+key4,arrayelement1,arrayelement2,arrayelement3
+key5,arrayelement1,arrayelement2,arrayelement3
+==============================================
+
+cat file2
+==============================================
+key1,arrayelement4,arrayelement5,arrayelement6
+key2,arrayelement4,arrayelement5,arrayelement6
+key3,arrayelement4,arrayelement5,arrayelement6
+key4,arrayelement4,arrayelement5,arrayelement6
+key5,arrayelement4,arrayelement5,arrayelement6
+==============================================
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#!/usr/bin/perl
+
+use strict ;
+use warnings ;
+use Data::Dumper ;
+use Hash::Merge qw(merge) ;
+
+my %hashofarraymerge_1 ;
+my %hashofarraymerge_2 ;
+my %mastermerge        ;
+
+open (FILE_1,"file1") ;
+
+while (my $lines = <FILE_1>)
+{
+chomp $lines ;
+
+my @array_1 = split (/,/ , $lines) ;
+
+my $key_1 = shift @array_1 ;
+
+$hashofarraymerge_1{$key_1} = [@array_1] ;
+}
+close FILE_1 ;
+
+open (FILE_2,"file2") ;
+
+while (my $lines = <FILE_2>)
+{
+chomp $lines ;
+
+my @array_2 = split (/,/ , $lines) ;
+
+my $key_2 = shift @array_2 ;
+
+$hashofarraymerge_2{$key_2} = [@array_2] ;
+}
+close FILE_2 ;
+
+%mastermerge = %{ merge ( \%hashofarraymerge_1 , \%hashofarraymerge_2 ) } ;
+
+print Dumper (%mastermerge) , "\n" ;
+
+foreach my $key (sort keys %mastermerge)
+{
+ print "$key; @{ $mastermerge{$key} }" , "\n" ;
+}
+exit ;
+========
+produces
+========
+$VAR1 = 'key2';
+$VAR2 = [
+          'arrayelement1',
+          'arrayelement2',
+          'arrayelement3',
+          'arrayelement4',
+          'arrayelement5',
+          'arrayelement6'
+        ];
+$VAR3 = 'key5';
+$VAR4 = [
+          'arrayelement1',
+          'arrayelement2',
+          'arrayelement3',
+          'arrayelement4',
+          'arrayelement5',
+          'arrayelement6'
+        ];
+$VAR5 = 'key1';
+$VAR6 = [
+          'arrayelement1',
+          'arrayelement2',
+          'arrayelement3',
+          'arrayelement4',
+          'arrayelement5',
+          'arrayelement6'
+        ];
+$VAR7 = 'key4';
+$VAR8 = [
+          'arrayelement1',
+          'arrayelement2',
+          'arrayelement3',
+          'arrayelement4',
+          'arrayelement5',
+          'arrayelement6'
+        ];
+$VAR9 = 'key3';
+$VAR10 = [
+           'arrayelement1',
+           'arrayelement2',
+           'arrayelement3',
+           'arrayelement4',
+           'arrayelement5',
+           'arrayelement6'
+         ];
+
+key1; arrayelement1 arrayelement2 arrayelement3 arrayelement4 arrayelement5 arrayelement6
+key2; arrayelement1 arrayelement2 arrayelement3 arrayelement4 arrayelement5 arrayelement6
+key3; arrayelement1 arrayelement2 arrayelement3 arrayelement4 arrayelement5 arrayelement6
+key4; arrayelement1 arrayelement2 arrayelement3 arrayelement4 arrayelement5 arrayelement6
+key5; arrayelement1 arrayelement2 arrayelement3 arrayelement4 arrayelement5 arrayelement6
+

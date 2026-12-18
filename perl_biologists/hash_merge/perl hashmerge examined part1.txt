@@ -1,0 +1,51 @@
+
+########################################
+# perl combining hashes examined part1 #
+########################################
+
+#==========================#
+# 2 hashes into a new hash #
+#==========================#
+
+*****************************************************
+* perl slices merge 2 hashes into an existing array *
+*****************************************************
+
+#=======================================#
+# to combine a hash into a new array... #
+#=======================================#
+
+my %hash_1 = (
+              "key1" => "value1" ,
+              "key2" => "value2" ,
+              "key3" => "value3" 
+              ) ,
+
+
+my %hash_2 = (
+              "key4" => "value4" ,
+              "key5" => "value5" ,
+              "key6" => "value6"
+             ) ;
+
+
+my %newhash = (%hash_1 , %hash_2) ;
+
+
+foreach my $key (keys %allhash)
+{
+ print "key: $key\tvalue;$allhash{$key}\n" ;
+}
+
+
+exit ; 
+==============================
+produces
+==============================
+key: key5        value: value5
+key: key2        value: value2
+key: key4        value: value4
+key: key6        value: value6
+key: key1        value: value1
+key: key3        value: value3
+==============================

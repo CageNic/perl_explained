@@ -1,0 +1,123 @@
+
+########################################
+# perl combining hashes examined part9 #
+########################################
+
+##############################
+# emulates hash merge module #
+##############################
+
+########################################################################
+# unlike hash merge module - do not declare a master hash (of arrays)  #
+# do not merge them (as per not merging simple hashes in parts 7 and 8 #                                                  
+########################################################################
+
+###########################################################
+# treated as 2 separate hash of arrays - one foreach loop #
+#                                                         #
+# similar to parts 7 and 8...which are simple hashes      #
+#                                                         #
+# but for hash of arrays - the syntax is more elaborate   #
+###########################################################
+
+############################
+# combining hash of arrays #
+############################
+
+########################################
+# creating 2 hash of arrays from files #
+########################################
+
+##################################################################
+# declaring a master hash of arrays                              #
+#                                                                #
+# merging the 2 hash of arrays (from files) into the master hash #
+##################################################################
+
+cat bands1
+================================
+1,pearl jam,seattle,grunge
+2,nirvana,seattle,grunge
+3,soundgarden,seattle,grunge
+4,alice in chains,seattle,grunge
+5,the afghan whigs,ohio,soul
+================================
+
+cat bands2
+================================
+2,nevermind
+3,superunknown
+4,dirt
+1,vs
+5,gentlmen
+================================
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#!/usr/bin/perl
+
+use strict ;
+use warnings ;
+
+my %hash1 ;
+my %hash2 ;
+
+open (FILE1,"bands1") ;
+
+while (my $lines = <FILE1>)
+{
+ chomp $lines ;
+
+  my @array_1 = split (/,/ , $lines) ;
+
+  my $key_1 = shift @array_1 ;
+
+  $hash1{$key_1} = [@array_1] ;
+}
+close FILE1 ;
+
+open (FILE2,"bands2") ;
+
+while (my $lines = <FILE2>)
+{
+ chomp $lines ;
+
+  my @array_2 = split (/,/ , $lines) ;
+
+  my $key_2 = shift @array_2 ;
+
+  $hash2{$key_2} = [@array_2] ;
+}
+close FILE2 ;
+
+foreach my $hashkeys (sort keys %hash1)
+{
+     print "$hashkeys\t@{ $hash1{$hashkeys} }\t@{ $hash2{$hashkeys} }\
+}
+exit ;
+========
+produces
+========
+1       pearl jam seattle grunge        vs
+2       nirvana seattle grunge  nevermind
+3       soundgarden seattle grunge      superunknown
+4       alice in chains seattle grunge  dirt
+5       the afghan whigs ohio soul      gentlmen

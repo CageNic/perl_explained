@@ -1,0 +1,131 @@
+
+########################################
+# perl combining hashes examined part8 #
+########################################
+
+##############################
+# emulates hash merge module #
+##############################
+
+##############################################
+# this combines 2 hashes (or more if needed) #
+##############################################
+
+# there should be identical keys in both files as the script matches on hash keys
+# if there isn't, then accurately, the output still uses keys that are not in each file, and appends the values accordingly
+
+#####################################################################################
+# in bands1 file there is an extra key - key5 - which is not present in bands2 file # 
+#####################################################################################
+
+cat bands1
+========================
+1       pearl jam
+2       nirvana
+3       soundgarden
+4       alice in chains
+5       the afghan whigs     # extra key in bands1 file
+========================
+
+cat bands2
+========================
+2       nevermind
+3       superunknown
+4       dirt
+1       vs
+========================
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#!/usr/bin/perl
+
+use strict ;
+use warnings ;
+
+my %hash1;
+
+open(FILE1, "bands1") || print "no such file" ;
+
+while (my $line = <FILE1>)
+{
+  chomp $line;
+     my @cols = split(/\t/, $line);
+
+    $hash1{$cols[0]} = $cols[1];
+}
+close FILE1 ;
+
+my %hash2;
+
+open(FILE2, "bands2") || print "no such file" ;
+
+while (my $line = <FILE2>)
+{
+ chomp $line;
+      my @cols = split(/\t/, $line);
+
+    $hash2{$cols[0]} = $cols[1];
+}
+close FILE2;
+
+open(OUT, ">combined.out");
+
+# Loop across the keys of the hashes, getting both sets of values
+
+foreach my $key (sort keys %hash1)
+
+{
+
+    print OUT "$key\t$hash2{$key}\t$hash1{$key}\n";
+
+}
+
+close OUT;
+========
+produces
+========
+
+cat combined.out
+========================================
+1       vs      	pearl jam
+2       nevermind       nirvana
+3       superunknown    soundgarden
+4       dirt    	alice in chains
+5               	the afghan whigs   # extra key included
+========================================
+
+
+
+
+

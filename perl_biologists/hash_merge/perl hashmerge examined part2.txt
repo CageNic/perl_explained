@@ -1,0 +1,70 @@
+
+########################################
+# perl combining hashes examined part2 #
+########################################
+
+#==========================#
+# 2 hashes into a new hash #
+#==========================#
+
+*****************************************************
+* perl slices merge 2 hashes into an existing array *
+*****************************************************
+
+#=======================================#  #=============#
+# to combine a hash into a new array... #  # from 1 file #
+#=======================================#  #=============#
+
+# 1st column key for 1st hash
+# 2nd column value for 1st hash
+# 3rd column key for 2nd hash
+# 4th column value for 2nd hash 
+
+cat hashmash.txt
+========================================
+id101,bbc,sci-fi,doctor who
+id102,itv,drama,minder
+id103,c4,comedy,the comic strip presents
+id104,c5,soap,neighbours
+========================================
+
+#!/usr/bin/perl
+use strict ;
+use warnings ;
+
+my %hash_1 ;
+my %hash_2 ;
+
+open (FILE,"hashmash.txt") ;
+
+while (my $lines = <FILE>)
+{
+ chomp $lines ;
+
+my @array = split (/,/ , $lines) ;
+
+$hash_1{$array[0]} = $array[1] ;
+
+$hash_2{$array[2]} = $array[3] ;
+}
+close FILE ;
+
+my %newhash = (%hash_1 , %hash_2) ;
+
+foreach my $key (keys %newhash)
+{
+ print "$key\t$newhash{$key}\n" ;
+}
+exit ;
+====================================
+produces
+====================================
+soap        neighbours
+id103       c4
+drama       minder
+id102       itv
+id101       bbc
+id104       c5
+sci-fi      doctor who
+comedy      the comic strip presents
+====================================

@@ -1,0 +1,190 @@
+
+########################################
+# perl combining hashes examined part4 #
+########################################
+
+#=====================# 
+# perl hash of hashes # 
+#=====================# 
+
+#============================================#
+# combining 2 hash of hashes into a new hash #
+#============================================#
+
+# use data dumper to test the result
+
+##########################################################################
+# use the hash merge module for hash of hashes - note syntax - qw(merge) #
+##########################################################################
+
+#===================================================================#
+# note that for hash of hashes - unlike a hash...                   #
+#    the 2 (or more) existing hashes being merged into a new one... #
+#      need to be scalar                                            #
+#           they can either be $hashref or \%hash                   #
+#===================================================================#
+
+######################################################### 
+# note that key 57495 appears in both %hash1 and %hash2 #
+#########################################################
+
+#########################################################################
+# the subkeys and values are different...                               # 
+#    and are required to be combined from both hashes into the new hash #
+#      so key 57495 contains everything                                 #
+#########################################################################
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#!/usr/bin/perl
+
+use strict; 
+use warnings;
+use Data::Dumper;
+use Hash::Merge  qw(merge);
+
+my %hash1 = (
+             '57494' => {                                  # 57494 1st data
+                           'name'   => 'John Smith',
+                           'age'    => '9',
+                           'height' => '120'
+                         },
+
+
+             '57495' => {
+                           'name'   => 'Amy Pond',
+                           'age'    => '17',
+                           'height' => '168'
+                         }
+            );
+
+
+my %hash2 = (
+             '57494' => {                                  # 57494 2nd data 
+                           'name_address' => 'Peter Smith',
+                           'address'      => '5 Cambridge Road',
+                           'post_code'    => 'CR5 0FS'
+                         }
+            );
+
+
+########################################################################
+# key 57495-%hash1 and %hash2-subkeys and values                       #
+#  should merge into the key as one complete set of subkeys and values #
+########################################################################
+
+my %combined_hash = %{ merge( \%hash1 , \%hash2 ) } ;
+
+# or...
+
+################################################################
+# my $hash1_ref = \%hash1 ;                                    #
+#                                                              #
+# my $hash2_ref = \%hash2 ;                                    #
+#                                                              #
+# my %combined_hash = %{ merge( $hash1_ref , $hash2_ref ) } ;  #
+################################################################
+
+print Dumper (%combined_hash) ;
+
+exit ;
+========
+produces
+========
+$VAR1 = '57494';     # subkeys and values have merged                  
+$VAR2 = {
+          'name_address' => 'Peter Smith',
+          'name' => 'John Smith',
+          'post_code' => 'CR5 0FS',
+          'address' => '5 Cambridge Road',
+          'height' => '120',
+          'age' => '9'
+        };
+$VAR3 = '57495';
+$VAR4 = {
+          'name' => 'Amy Pond',
+          'age' => '17',
+          'height' => '168'
+        };
+
+
+######################################################
+# to produce a formatted output for specific subkeys #
+######################################################
+
+
+foreach my $key (keys %combined_hash)
+{
+ print "$key; $combined_hash{$key}->{'name'}; $combined_hash{$key}->{'height'}\n"
+}
+======================
+produces
+======================
+57494; John Smith; 120
+57495; Amy Pond; 168
+======================
+
+
+###############################################################################
+# to produce a formatted output - looping across all keys, subkeys and values #
+###############################################################################
+
+
+foreach my $key (sort keys %combined_hash)
+   {
+     foreach my $subkey ( sort keys %{ $combined_hash{$key} } )
+    {
+      my $value = $combined_hash{$key}{$subkey} ;
+
+
+        print "$key\t$subkey\t$value\n" ;
+     }
+    }
+====================================
+produces
+====================================
+57494        address        5 Cambridge Road
+57494        age        9
+57494        height        120
+57494        name        John Smith
+57494        name_address        Peter Smith
+57494        post_code        CR5 0FS
+57495        age        17
+57495        height        168
+57495        name        Amy Pond
+=====================================
