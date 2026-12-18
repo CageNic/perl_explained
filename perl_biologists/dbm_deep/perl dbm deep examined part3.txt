@@ -1,0 +1,28 @@
+
+###################
+# DBM::Deep part3 #
+###################
+
+# similar to storeable
+# reading/writing hash to file rather than memory
+
+# tie hash to the file
+# easy to understand hash syntax
+
+#!/usr/bin/perl
+use strict ;
+use warnings ;
+use DBM::Deep ;
+
+tie my %hash, "DBM::Deep", {
+    file => "foo.db",
+    locking => 1,
+    autoflush => 1
+};
+
+$hash{'key1'} = 'val1' ;
+$hash{'key2'} = 'val2' ;
+
+print $hash{'file'} , "\n" ;
+print $hash{'key1'} , "\n" ;
+exit ;
